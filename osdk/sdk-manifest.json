@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-upstream-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOilUpstream",
+  "ontologySha256": "581bfe785993139f73bb16e4a6b6ffd0e1ac79f612c233c13f86b27d39fc1054",
+  "ontologyMetadataSha256": "bcf07fc54edb0189c8600690c64cb0a928d540b4e6437674ed807cd1d7b40366",
+  "sdkTreeSha256": "d1819dc402fe97f102f1c4d09d3b7c42fc608676947b319ad4722d822202658a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c8a3fe514f173c62a825c9aa8bb73e68e921f926af4fc25dfb448fe7023c7cf"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a765ecc0e2b2aa11c7a483a8fa8e693286e0707fb232b6a75aa845d37cdcdd0f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "11f26a4af5f08b67a9f2649372886eb5d7f533c155a5022033955e6e4a839ec5"
+    },
+    {
+      "path": "sdk/ontology/actions/activateExplorationBlock.ts",
+      "sha256": "4020de68f2f01d468a4c84d14ae56bb5224bf30162628c73b7c16d60a109601d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveReservoirAssessment.ts",
+      "sha256": "32bfae16f9b662c762ac96f721cb0418ed7c22ffbe093c36585dc1bfc9315907"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSeismicInterpretation.ts",
+      "sha256": "0ee1d08ebf175822dfaee551bab533c2369868eaee3feaea2b1ebdaf579722b5"
+    },
+    {
+      "path": "sdk/ontology/actions/decommissionDrillingRig.ts",
+      "sha256": "5f56d582498edcabbc6e22289825cb89397a563cf11003fabc86dc15f72fb593"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendWellBore.ts",
+      "sha256": "565d053f4305ed5b4dd4553f79f19fe1d884d1917f1d2daae589cc34e80ce5a8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "92e73c0b0bcaec33c86c7883916dd39d94e3f5f02b900a6230f7589569670b16"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a8c657d9d426f037b28297444416b2d46b5300d9b2bd2f70536e0205f2c8c703"
+    },
+    {
+      "path": "sdk/ontology/objects/DrillingRig.ts",
+      "sha256": "665e1f573d703a40b10e71c215cc8f571445a136f6145cb33a164947fd0c143d"
+    },
+    {
+      "path": "sdk/ontology/objects/ExplorationBlock.ts",
+      "sha256": "ec1f68238ad7f327116ed6d99724c256ffdf5842ffb931ecbc29e803f60e40cc"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionFacility.ts",
+      "sha256": "18bc4b1e6bf2905b18cb9ebfdb2a4d5c060f6deba2e21be710c2be9c33ccceca"
+    },
+    {
+      "path": "sdk/ontology/objects/ReservoirAssessment.ts",
+      "sha256": "bafefb63e0ab3243baf255cb1fac90841bf4ba2cd1ac98fa0a5cc79710e59615"
+    },
+    {
+      "path": "sdk/ontology/objects/SeismicSurvey.ts",
+      "sha256": "6b578e2469a6659e273551a5fbc6a1e5322727fc9e274b170f0daf8e183c63bb"
+    },
+    {
+      "path": "sdk/ontology/objects/WellBore.ts",
+      "sha256": "63b6bc14f76ade8d372c61533c111775aa923d3d0bc83801ab48fb65f12d225c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
