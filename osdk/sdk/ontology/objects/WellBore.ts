@@ -4,7 +4,6 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ExplorationBlock } from './ExplorationBlock.js';
 import type { DrillingRig } from './DrillingRig.js';
 import type { ProductionFacility } from './ProductionFacility.js';
-import type { ReservoirAssessment } from './ReservoirAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +19,47 @@ import type {
 
 export namespace WellBore {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'drillingStartDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasHydrocarbons'
-    | 'spuddedDate'
+    | 'isSuspended'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalDepthMeters'
     | 'updatedAt'
     | 'validationDigest'
     | 'wellName'
-    | 'wellStatus';
+    | 'wellType';
 
   export interface Links {
     readonly containingBlock: $SingleLinkAccessor<ExplorationBlock>;
     readonly drillingRig: $SingleLinkAccessor<DrillingRig>;
     readonly feedingFacilities: ProductionFacility.ObjectSet;
-    readonly reservoirAssessments: ReservoirAssessment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrillingStartDate'
+     */
+    readonly drillingStartDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +87,27 @@ export namespace WellBore {
     /**
      *   property status: active
      *
-     *   display name: 'HasHydrocarbons'
+     *   display name: 'IsSuspended'
      */
-    readonly hasHydrocarbons: $PropType['boolean'] | undefined;
+    readonly isSuspended: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpuddedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly spuddedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TotalDepthMeters'
      */
-    readonly totalDepthMeters: $PropType['integer'] | undefined;
+    readonly totalDepthMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -110,9 +129,9 @@ export namespace WellBore {
     /**
      *   property status: active
      *
-     *   display name: 'WellStatus'
+     *   display name: 'WellType'
      */
-    readonly wellStatus: $PropType['string'] | undefined;
+    readonly wellType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -143,7 +162,7 @@ export interface WellBore extends $ObjectTypeDefinition {
     strictProps: WellBore.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WellBore';
-    description: 'A drilled well within an exploration block for oil or gas extraction.';
+    description: 'A drilled wellbore within an exploration block used for exploration, appraisal, or production purposes.';
     displayName: 'Well Bore';
     icon: {
       type: 'blueprint';
@@ -152,16 +171,15 @@ export interface WellBore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingBlock: $ObjectMetadata.Link<ExplorationBlock, false>;
       drillingRig: $ObjectMetadata.Link<DrillingRig, false>;
       feedingFacilities: $ObjectMetadata.Link<ProductionFacility, true>;
-      reservoirAssessments: $ObjectMetadata.Link<ReservoirAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +188,21 @@ export interface WellBore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrillingStartDate'
+       */
+      drillingStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +230,27 @@ export interface WellBore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasHydrocarbons'
+       *   display name: 'IsSuspended'
        */
-      hasHydrocarbons: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSuspended: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpuddedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      spuddedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TotalDepthMeters'
        */
-      totalDepthMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalDepthMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,9 +272,9 @@ export interface WellBore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WellStatus'
+       *   display name: 'WellType'
        */
-      wellStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      wellType: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WellBore';
     status: 'ACTIVE';

@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WellBore } from './WellBore.js';
 import type { SeismicSurvey } from './SeismicSurvey.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,8 +20,9 @@ import type {
 
 export namespace ExplorationBlock {
   export type PropertyKeys =
-    | 'areaSqKm'
+    | 'areaSquareKm'
     | 'blockCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,10 +30,15 @@ export namespace ExplorationBlock {
     | 'governanceStatus'
     | 'isActive'
     | 'licenseExpiryDate'
+    | 'ontologyVerificationState'
+    | 'operatorEntity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly seismicSurveys: SeismicSurvey.ObjectSet;
     readonly wellBores: WellBore.ObjectSet;
   }
@@ -39,15 +47,21 @@ export namespace ExplorationBlock {
     /**
      *   property status: active
      *
-     *   display name: 'AreaSqKm'
+     *   display name: 'AreaSquareKm'
      */
-    readonly areaSqKm: $PropType['double'] | undefined;
+    readonly areaSquareKm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'BlockCode'
      */
     readonly blockCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,6 +107,24 @@ export namespace ExplorationBlock {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatorEntity'
+     */
+    readonly operatorEntity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -132,7 +164,7 @@ export interface ExplorationBlock extends $ObjectTypeDefinition {
     strictProps: ExplorationBlock.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExplorationBlock';
-    description: 'A geological exploration block within the Murakumo upstream field area.';
+    description: 'A geographically defined concession area where oil exploration activities are authorized and tracked.';
     displayName: 'Exploration Block';
     icon: {
       type: 'blueprint';
@@ -141,12 +173,14 @@ export interface ExplorationBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       seismicSurveys: $ObjectMetadata.Link<SeismicSurvey, true>;
       wellBores: $ObjectMetadata.Link<WellBore, true>;
     };
@@ -157,15 +191,21 @@ export interface ExplorationBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AreaSqKm'
+       *   display name: 'AreaSquareKm'
        */
-      areaSqKm: $PropertyDef<'double', 'nullable', 'single'>;
+      areaSquareKm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'BlockCode'
        */
       blockCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +248,24 @@ export interface ExplorationBlock extends $ObjectTypeDefinition {
        *   display name: 'LicenseExpiryDate'
        */
       licenseExpiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatorEntity'
+       */
+      operatorEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

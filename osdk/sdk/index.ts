@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DrillingRig,
   ExplorationBlock,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProductionFacility,
   ReservoirAssessment,
   SeismicSurvey,

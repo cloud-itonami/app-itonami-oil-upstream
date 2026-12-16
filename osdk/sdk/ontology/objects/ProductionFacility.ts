@@ -17,7 +17,8 @@ import type {
 
 export namespace ProductionFacility {
   export type PropertyKeys =
-    | 'commissionDate'
+    | 'canonicalTargetId'
+    | 'commissioningDate'
     | 'createdAt'
     | 'dailyCapacityBbl'
     | 'egressPermitted'
@@ -25,7 +26,9 @@ export namespace ProductionFacility {
     | 'executionMode'
     | 'facilityName'
     | 'governanceStatus'
-    | 'isDecommissioned'
+    | 'isOperational'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,15 @@ export namespace ProductionFacility {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissioningDate'
+     */
+    readonly commissioningDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -51,7 +60,7 @@ export namespace ProductionFacility {
      *
      *   display name: 'DailyCapacityBbl'
      */
-    readonly dailyCapacityBbl: $PropType['integer'] | undefined;
+    readonly dailyCapacityBbl: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace ProductionFacility {
     /**
      *   property status: active
      *
-     *   display name: 'IsDecommissioned'
+     *   display name: 'IsOperational'
      */
-    readonly isDecommissioned: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProductionFacility extends $ObjectTypeDefinition {
     strictProps: ProductionFacility.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProductionFacility';
-    description: 'An offshore or onshore facility processing extracted oil and gas.';
+    description: 'An onshore or offshore installation that processes and exports hydrocarbons from producing wells.';
     displayName: 'Production Facility';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ProductionFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fedWellBores: $ObjectMetadata.Link<WellBore, false>;
@@ -154,9 +175,15 @@ export interface ProductionFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissioningDate'
+       */
+      commissioningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -168,7 +195,7 @@ export interface ProductionFacility extends $ObjectTypeDefinition {
        *
        *   display name: 'DailyCapacityBbl'
        */
-      dailyCapacityBbl: $PropertyDef<'integer', 'nullable', 'single'>;
+      dailyCapacityBbl: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface ProductionFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDecommissioned'
+       *   display name: 'IsOperational'
        */
-      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

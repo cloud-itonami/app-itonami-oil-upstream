@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-exploration-block": {
       "apiName": "activate-exploration-block",
-      "description": "Set the isActive property to true for an exploration block, enabling drilling operations.",
+      "description": "Sets the isActive property to true, authorizing operations within the exploration block.",
       "displayName": "Activate Exploration Block",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "areaSqKm": {
+        "areaSquareKm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AreaSqKm",
+          "displayName": "AreaSquareKm",
           "required": true,
           "typeClasses": []
         },
@@ -27,6 +27,15 @@
           "description": "",
           "displayName": "BlockCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -136,6 +145,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatorEntity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorEntity",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -160,7 +196,7 @@
     },
     "approve-reservoir-assessment": {
       "apiName": "approve-reservoir-assessment",
-      "description": "Set isApproved to true after engineering review of the reservoir assessment.",
+      "description": "Marks the reservoir assessment as formally approved by setting isApproved to true.",
       "displayName": "Approve Reservoir Assessment",
       "operations": [
         {
@@ -169,21 +205,30 @@
         }
       ],
       "parameters": {
-        "assessmentCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AssessmentCode",
-          "required": true,
-          "typeClasses": []
-        },
         "assessmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "AssessmentDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "assessmentName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssessmentName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -211,15 +256,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "estimatedReservesBbl": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EstimatedReservesBbl",
           "required": true,
           "typeClasses": []
         },
@@ -294,6 +330,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originalOilInPlaceBbl": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OriginalOilInPlaceBbl",
+          "required": true,
+          "typeClasses": []
+        },
         "recoveryFactorPercent": {
           "dataType": {
             "type": "double"
@@ -301,6 +355,15 @@
           "description": "",
           "displayName": "RecoveryFactorPercent",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +390,7 @@
     },
     "complete-seismic-interpretation": {
       "apiName": "complete-seismic-interpretation",
-      "description": "Set isInterpretationComplete to true once geological interpretation of survey data is finalized.",
+      "description": "Flags the seismic survey as having completed interpretation by setting interpretationComplete to true.",
       "displayName": "Complete Seismic Interpretation",
       "operations": [
         {
@@ -342,16 +405,16 @@
           },
           "description": "",
           "displayName": "AcquisitionDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "coverageAreaSqKm": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CoverageAreaSqKm",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -361,6 +424,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dataQualityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DataQualityScore",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -443,30 +515,48 @@
             }
           }
         },
-        "isInterpretationComplete": {
+        "interpretationComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsInterpretationComplete",
+          "displayName": "InterpretationComplete",
           "required": false,
           "typeClasses": []
         },
-        "surveyCode": {
+        "lineKilometers": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SurveyCode",
+          "displayName": "LineKilometers",
           "required": true,
           "typeClasses": []
         },
-        "surveyType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SurveyType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "surveyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SurveyName",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +584,7 @@
     },
     "decommission-drilling-rig": {
       "apiName": "decommission-drilling-rig",
-      "description": "Set isOperational to false and record the decommissioning event for a drilling rig.",
+      "description": "Marks the drilling rig as decommissioned by setting isDecommissioned to true.",
       "displayName": "Decommission Drilling Rig",
       "operations": [
         {
@@ -503,13 +593,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commissionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CommissionDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,22 +700,40 @@
             }
           }
         },
-        "isOperational": {
+        "isDecommissioned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOperational",
+          "displayName": "IsDecommissioned",
           "required": false,
           "typeClasses": []
         },
-        "maxDepthMeters": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatingHours": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MaxDepthMeters",
-          "required": true,
+          "displayName": "OperatingHours",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "rigName": {
@@ -661,7 +778,7 @@
     },
     "suspend-well-bore": {
       "apiName": "suspend-well-bore",
-      "description": "Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.",
+      "description": "Suspends drilling or production operations on the well bore by setting isSuspended to true.",
       "displayName": "Suspend Well Bore",
       "operations": [
         {
@@ -670,12 +787,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "drillingStartDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DrillingStartDate",
           "required": true,
           "typeClasses": []
         },
@@ -759,27 +894,36 @@
             }
           }
         },
-        "hasHydrocarbons": {
+        "isSuspended": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasHydrocarbons",
+          "displayName": "IsSuspended",
           "required": false,
           "typeClasses": []
         },
-        "spuddedDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SpuddedDate",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
         "totalDepthMeters": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "TotalDepthMeters",
@@ -813,13 +957,13 @@
           "required": true,
           "typeClasses": []
         },
-        "wellStatus": {
+        "wellType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WellStatus",
-          "required": true,
+          "displayName": "WellType",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -829,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-oil-upstream under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DrillingRig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -951,7 +1087,7 @@
           "apiName": "drilledWellBores",
           "cardinality": "MANY",
           "displayName": "drilledWellBores",
-          "linkTypeRid": "ri.DrillingRig.rig-drills-well-bore.WellBore",
+          "linkTypeRid": "ri.DrillingRig.well-bore-drilled-by-rig.WellBore",
           "objectTypeApiName": "WellBore",
           "status": "ACTIVE"
         }
@@ -960,7 +1096,7 @@
         "aliases": [],
         "apiName": "DrillingRig",
         "datasources": [],
-        "description": "An offshore or onshore drilling rig assigned to upstream operations.",
+        "description": "A mobile or fixed drilling unit deployed to drill wellbores within an exploration block.",
         "displayName": "Drilling Rig",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1106,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DrillingRig.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commissionDate": {
             "dataType": {
               "type": "timestamp"
@@ -1042,24 +1190,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "isDecommissioned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.DrillingRig.isOperational",
+            "displayName": "IsDecommissioned",
+            "rid": "ri.DrillingRig.isDecommissioned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxDepthMeters": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DrillingRig.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatingHours": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MaxDepthMeters",
-            "rid": "ri.DrillingRig.maxDepthMeters",
+            "displayName": "OperatingHours",
+            "rid": "ri.DrillingRig.operatingHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DrillingRig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1124,7 +1296,7 @@
     "ExplorationBlock": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1144,8 +1316,26 @@
           "apiName": "seismicSurveys",
           "cardinality": "MANY",
           "displayName": "seismicSurveys",
-          "linkTypeRid": "ri.ExplorationBlock.block-hosts-seismic-survey.SeismicSurvey",
+          "linkTypeRid": "ri.ExplorationBlock.block-has-seismic-survey.SeismicSurvey",
           "objectTypeApiName": "SeismicSurvey",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-upstream-exploration-to-repository-anchor.ExplorationBlock",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-upstream-exploration-to-canonical-parent.ExplorationBlock",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1153,7 +1343,7 @@
         "aliases": [],
         "apiName": "ExplorationBlock",
         "datasources": [],
-        "description": "A geological exploration block within the Murakumo upstream field area.",
+        "description": "A geographically defined concession area where oil exploration activities are authorized and tracked.",
         "displayName": "Exploration Block",
         "icon": {
           "color": "#2D72D2",
@@ -1163,12 +1353,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "areaSqKm": {
+          "areaSquareKm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AreaSqKm",
-            "rid": "ri.ExplorationBlock.areaSqKm",
+            "displayName": "AreaSquareKm",
+            "rid": "ri.ExplorationBlock.areaSquareKm",
             "status": {
               "type": "active"
             },
@@ -1181,6 +1371,18 @@
             },
             "displayName": "BlockCode",
             "rid": "ri.ExplorationBlock.blockCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExplorationBlock.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1271,6 +1473,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExplorationBlock.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorEntity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorEntity",
+            "rid": "ri.ExplorationBlock.operatorEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExplorationBlock.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1305,7 +1543,7 @@
     "ProductionFacility": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1327,7 +1565,7 @@
         "aliases": [],
         "apiName": "ProductionFacility",
         "datasources": [],
-        "description": "An offshore or onshore facility processing extracted oil and gas.",
+        "description": "An onshore or offshore installation that processes and exports hydrocarbons from producing wells.",
         "displayName": "Production Facility",
         "icon": {
           "color": "#2D72D2",
@@ -1337,12 +1575,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commissionDate": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductionFacility.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissioningDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissionDate",
-            "rid": "ri.ProductionFacility.commissionDate",
+            "displayName": "CommissioningDate",
+            "rid": "ri.ProductionFacility.commissioningDate",
             "status": {
               "type": "active"
             },
@@ -1363,7 +1613,7 @@
           },
           "dailyCapacityBbl": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "DailyCapacityBbl",
             "rid": "ri.ProductionFacility.dailyCapacityBbl",
@@ -1433,12 +1683,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDecommissioned": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDecommissioned",
-            "rid": "ri.ProductionFacility.isDecommissioned",
+            "displayName": "IsOperational",
+            "rid": "ri.ProductionFacility.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductionFacility.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductionFacility.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1479,7 +1753,7 @@
     "ReservoirAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1488,12 +1762,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "assessedWellBore",
+          "apiName": "informingSurvey",
           "cardinality": "ONE",
-          "displayName": "assessedWellBore",
+          "displayName": "informingSurvey",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WellBore.well-bore-has-reservoir-assessment.ReservoirAssessment",
-          "objectTypeApiName": "WellBore",
+          "linkTypeRid": "ri.SeismicSurvey.seismic-survey-informs-assessment.ReservoirAssessment",
+          "objectTypeApiName": "SeismicSurvey",
           "status": "ACTIVE"
         }
       ],
@@ -1501,7 +1775,7 @@
         "aliases": [],
         "apiName": "ReservoirAssessment",
         "datasources": [],
-        "description": "An engineering assessment of recoverable reserves in a well bore.",
+        "description": "An engineering assessment of recoverable hydrocarbon volumes and reservoir characteristics.",
         "displayName": "Reservoir Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1511,24 +1785,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessmentCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AssessmentCode",
-            "rid": "ri.ReservoirAssessment.assessmentCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "assessmentDate": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "AssessmentDate",
             "rid": "ri.ReservoirAssessment.assessmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "assessmentName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssessmentName",
+            "rid": "ri.ReservoirAssessment.assessmentName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReservoirAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1571,18 +1857,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedReservesBbl": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EstimatedReservesBbl",
-            "rid": "ri.ReservoirAssessment.estimatedReservesBbl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1619,12 +1893,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReservoirAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originalOilInPlaceBbl": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OriginalOilInPlaceBbl",
+            "rid": "ri.ReservoirAssessment.originalOilInPlaceBbl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "recoveryFactorPercent": {
             "dataType": {
               "type": "double"
             },
             "displayName": "RecoveryFactorPercent",
             "rid": "ri.ReservoirAssessment.recoveryFactorPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReservoirAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1665,7 +1975,7 @@
     "SeismicSurvey": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,12 +1984,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostingBlock",
+          "apiName": "surveyedBlock",
           "cardinality": "ONE",
-          "displayName": "hostingBlock",
+          "displayName": "surveyedBlock",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExplorationBlock.block-hosts-seismic-survey.SeismicSurvey",
+          "linkTypeRid": "ri.ExplorationBlock.block-has-seismic-survey.SeismicSurvey",
           "objectTypeApiName": "ExplorationBlock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "informedAssessments",
+          "cardinality": "MANY",
+          "displayName": "informedAssessments",
+          "linkTypeRid": "ri.SeismicSurvey.seismic-survey-informs-assessment.ReservoirAssessment",
+          "objectTypeApiName": "ReservoirAssessment",
           "status": "ACTIVE"
         }
       ],
@@ -1687,7 +2005,7 @@
         "aliases": [],
         "apiName": "SeismicSurvey",
         "datasources": [],
-        "description": "A geophysical seismic survey conducted within an exploration block.",
+        "description": "A geophysical survey campaign conducted to map subsurface geological structures within an exploration block.",
         "displayName": "Seismic Survey",
         "icon": {
           "color": "#2D72D2",
@@ -1709,12 +2027,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageAreaSqKm": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CoverageAreaSqKm",
-            "rid": "ri.SeismicSurvey.coverageAreaSqKm",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeismicSurvey.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1727,6 +2045,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SeismicSurvey.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataQualityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DataQualityScore",
+            "rid": "ri.SeismicSurvey.dataQualityScore",
             "status": {
               "type": "active"
             },
@@ -1781,36 +2111,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isInterpretationComplete": {
+          "interpretationComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsInterpretationComplete",
-            "rid": "ri.SeismicSurvey.isInterpretationComplete",
+            "displayName": "InterpretationComplete",
+            "rid": "ri.SeismicSurvey.interpretationComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surveyCode": {
+          "lineKilometers": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "SurveyCode",
-            "rid": "ri.SeismicSurvey.surveyCode",
+            "displayName": "LineKilometers",
+            "rid": "ri.SeismicSurvey.lineKilometers",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surveyType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SurveyType",
-            "rid": "ri.SeismicSurvey.surveyType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeismicSurvey.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeismicSurvey.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "surveyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SurveyName",
+            "rid": "ri.SeismicSurvey.surveyName",
             "status": {
               "type": "active"
             },
@@ -1851,7 +2205,7 @@
     "WellBore": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1873,7 +2227,7 @@
           "cardinality": "ONE",
           "displayName": "drillingRig",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DrillingRig.rig-drills-well-bore.WellBore",
+          "linkTypeRid": "ri.DrillingRig.well-bore-drilled-by-rig.WellBore",
           "objectTypeApiName": "DrillingRig",
           "status": "ACTIVE"
         },
@@ -1884,21 +2238,13 @@
           "linkTypeRid": "ri.WellBore.well-bore-feeds-facility.ProductionFacility",
           "objectTypeApiName": "ProductionFacility",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "reservoirAssessments",
-          "cardinality": "MANY",
-          "displayName": "reservoirAssessments",
-          "linkTypeRid": "ri.WellBore.well-bore-has-reservoir-assessment.ReservoirAssessment",
-          "objectTypeApiName": "ReservoirAssessment",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "WellBore",
         "datasources": [],
-        "description": "A drilled well within an exploration block for oil or gas extraction.",
+        "description": "A drilled wellbore within an exploration block used for exploration, appraisal, or production purposes.",
         "displayName": "Well Bore",
         "icon": {
           "color": "#2D72D2",
@@ -1908,12 +2254,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellBore.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.WellBore.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drillingStartDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DrillingStartDate",
+            "rid": "ri.WellBore.drillingStartDate",
             "status": {
               "type": "active"
             },
@@ -1968,24 +2338,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasHydrocarbons": {
+          "isSuspended": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasHydrocarbons",
-            "rid": "ri.WellBore.hasHydrocarbons",
+            "displayName": "IsSuspended",
+            "rid": "ri.WellBore.isSuspended",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spuddedDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SpuddedDate",
-            "rid": "ri.WellBore.spuddedDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellBore.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellBore.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1994,7 +2376,7 @@
           },
           "totalDepthMeters": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "TotalDepthMeters",
             "rid": "ri.WellBore.totalDepthMeters",
@@ -2040,12 +2422,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wellStatus": {
+          "wellType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WellStatus",
-            "rid": "ri.WellBore.wellStatus",
+            "displayName": "WellType",
+            "rid": "ri.WellBore.wellType",
             "status": {
               "type": "active"
             },
@@ -2058,54 +2440,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilUpstreamExplorationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "oilUpstreamExplorationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-upstream-exploration-to-repository-anchor.ExplorationBlock",
+          "objectTypeApiName": "ExplorationBlock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilUpstreamExplorationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "oilUpstreamExplorationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-upstream-exploration-to-canonical-parent.ExplorationBlock",
+          "objectTypeApiName": "ExplorationBlock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOilUpstream",
-    "description": "Ontology for upstream oil exploration, drilling, and production management within the Itonami Murakumo field operations.",
-    "displayName": "Murakumo Oil Upstream Ontology",
+    "description": "Governed ontology for upstream oil exploration, drilling, and reservoir assessment operations within the Itonami platform.",
+    "displayName": "Oil Upstream Exploration Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-upstream-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

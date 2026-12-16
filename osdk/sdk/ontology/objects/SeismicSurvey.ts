@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ExplorationBlock } from './ExplorationBlock.js';
+import type { ReservoirAssessment } from './ReservoirAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,24 @@ import type {
 export namespace SeismicSurvey {
   export type PropertyKeys =
     | 'acquisitionDate'
-    | 'coverageAreaSqKm'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dataQualityScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInterpretationComplete'
-    | 'surveyCode'
-    | 'surveyType'
+    | 'interpretationComplete'
+    | 'lineKilometers'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'surveyName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingBlock: $SingleLinkAccessor<ExplorationBlock>;
+    readonly informedAssessments: ReservoirAssessment.ObjectSet;
+    readonly surveyedBlock: $SingleLinkAccessor<ExplorationBlock>;
   }
 
   export interface Props {
@@ -44,15 +49,21 @@ export namespace SeismicSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageAreaSqKm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageAreaSqKm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataQualityScore'
+     */
+    readonly dataQualityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +91,33 @@ export namespace SeismicSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'IsInterpretationComplete'
+     *   display name: 'InterpretationComplete'
      */
-    readonly isInterpretationComplete: $PropType['boolean'] | undefined;
+    readonly interpretationComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyCode'
+     *   display name: 'LineKilometers'
      */
-    readonly surveyCode: $PropType['string'] | undefined;
+    readonly lineKilometers: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly surveyType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SurveyName'
+     */
+    readonly surveyName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface SeismicSurvey extends $ObjectTypeDefinition {
     strictProps: SeismicSurvey.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeismicSurvey';
-    description: 'A geophysical seismic survey conducted within an exploration block.';
+    description: 'A geophysical survey campaign conducted to map subsurface geological structures within an exploration block.';
     displayName: 'Seismic Survey';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface SeismicSurvey extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingBlock: $ObjectMetadata.Link<ExplorationBlock, false>;
+      informedAssessments: $ObjectMetadata.Link<ReservoirAssessment, true>;
+      surveyedBlock: $ObjectMetadata.Link<ExplorationBlock, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +191,21 @@ export interface SeismicSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageAreaSqKm'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageAreaSqKm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataQualityScore'
+       */
+      dataQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +233,33 @@ export interface SeismicSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInterpretationComplete'
+       *   display name: 'InterpretationComplete'
        */
-      isInterpretationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      interpretationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyCode'
+       *   display name: 'LineKilometers'
        */
-      surveyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      lineKilometers: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyType'
+       *   display name: 'OntologyVerificationState'
        */
-      surveyType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SurveyName'
+       */
+      surveyName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

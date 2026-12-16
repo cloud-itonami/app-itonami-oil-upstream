@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellBore } from './WellBore.js';
+import type { SeismicSurvey } from './SeismicSurvey.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,45 @@ import type {
 
 export namespace ReservoirAssessment {
   export type PropertyKeys =
-    | 'assessmentCode'
     | 'assessmentDate'
+    | 'assessmentName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedReservesBbl'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'originalOilInPlaceBbl'
     | 'recoveryFactorPercent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessedWellBore: $SingleLinkAccessor<WellBore>;
+    readonly informingSurvey: $SingleLinkAccessor<SeismicSurvey>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentCode'
-     */
-    readonly assessmentCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AssessmentDate'
      */
     readonly assessmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssessmentName'
+     */
+    readonly assessmentName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +77,6 @@ export namespace ReservoirAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedReservesBbl'
-     */
-    readonly estimatedReservesBbl: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -92,9 +95,27 @@ export namespace ReservoirAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginalOilInPlaceBbl'
+     */
+    readonly originalOilInPlaceBbl: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecoveryFactorPercent'
      */
     readonly recoveryFactorPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ReservoirAssessment extends $ObjectTypeDefinition {
     strictProps: ReservoirAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReservoirAssessment';
-    description: 'An engineering assessment of recoverable reserves in a well bore.';
+    description: 'An engineering assessment of recoverable hydrocarbon volumes and reservoir characteristics.';
     displayName: 'Reservoir Assessment';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ReservoirAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessedWellBore: $ObjectMetadata.Link<WellBore, false>;
+      informingSurvey: $ObjectMetadata.Link<SeismicSurvey, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface ReservoirAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentCode'
-       */
-      assessmentCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AssessmentDate'
        */
       assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssessmentName'
+       */
+      assessmentName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +218,6 @@ export interface ReservoirAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedReservesBbl'
-       */
-      estimatedReservesBbl: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +236,27 @@ export interface ReservoirAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginalOilInPlaceBbl'
+       */
+      originalOilInPlaceBbl: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecoveryFactorPercent'
        */
       recoveryFactorPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

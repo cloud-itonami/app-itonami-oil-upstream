@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveReservoirAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentCode: {
-      displayName: 'AssessmentCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     assessmentDate: {
       displayName: 'AssessmentDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    assessmentName: {
+      displayName: 'AssessmentName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,12 +47,6 @@ export namespace approveReservoirAssessment {
       nullable: false;
       type: 'string';
     };
-    estimatedReservesBbl: {
-      displayName: 'EstimatedReservesBbl';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,11 +65,29 @@ export namespace approveReservoirAssessment {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originalOilInPlaceBbl: {
+      displayName: 'OriginalOilInPlaceBbl';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     recoveryFactorPercent: {
       displayName: 'RecoveryFactorPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace approveReservoirAssessment {
   };
 
   /**
-   * Set isApproved to true after engineering review of the reservoir assessment.
+   * Marks the reservoir assessment as formally approved by setting isApproved to true.
    */
   export interface Params {
-    readonly assessmentCode: ActionParam.PrimitiveType<'string'>;
-
     readonly assessmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly assessmentName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +119,19 @@ export namespace approveReservoirAssessment {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedReservesBbl: ActionParam.PrimitiveType<'integer'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originalOilInPlaceBbl: ActionParam.PrimitiveType<'double'>;
+
     readonly recoveryFactorPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace approveReservoirAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set isApproved to true after engineering review of the reservoir assessment.
+     * Marks the reservoir assessment as formally approved by setting isApproved to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveReservoirAssessment.Params,
@@ -132,29 +156,32 @@ export namespace approveReservoirAssessment {
 }
 
 /**
- * Set isApproved to true after engineering review of the reservoir assessment.
+ * Marks the reservoir assessment as formally approved by setting isApproved to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assessmentCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentDate]
+ * @param {ActionParam.PrimitiveType<"string">} assessmentName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} estimatedReservesBbl
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} originalOilInPlaceBbl
  * @param {ActionParam.PrimitiveType<"double">} recoveryFactorPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveReservoirAssessment extends ActionDefinition<approveReservoirAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveReservoirAssessment';
-    description: 'Set isApproved to true after engineering review of the reservoir assessment.';
+    description: 'Marks the reservoir assessment as formally approved by setting isApproved to true.';
     displayName: 'Approve Reservoir Assessment';
     modifiedEntities: {
       ReservoirAssessment: {
