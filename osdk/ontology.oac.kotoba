@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.oilupstreammurakumo.ontology
+(ontology cloud.itonami.oilupstreamexploration.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-oil-upstream")
-  (:iri-base "https://itonami.cloud/ns/oil-upstream-murakumo#")
+  (:iri-base "https://itonami.cloud/ns/oil-upstream-exploration#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :oil-upstream-murakumo/ExplorationBlock
+  (class :oil-upstream-exploration/ExplorationBlock
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/blockCode :oil-upstream-murakumo/areaSqKm :oil-upstream-murakumo/licenseExpiryDate :oil-upstream-murakumo/isActive])
-    (:invariant "An exploration block cannot have active well bores if isActive is false.")
-    (:meaning "Governs lifecycle state transitions of exploration blocks"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/blockCode :oil-upstream-exploration/areaSquareKm :oil-upstream-exploration/licenseExpiryDate :oil-upstream-exploration/isActive :oil-upstream-exploration/operatorEntity])
+    (:invariant "isActive must be false when licenseExpiryDate is in the past.")
+    (:meaning "Enforces that an exploration block cannot have active wellbores if its license has expired."))
 
-  (class :oil-upstream-murakumo/DrillingRig
+  (class :oil-upstream-exploration/SeismicSurvey
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/rigName :oil-upstream-murakumo/rigType :oil-upstream-murakumo/maxDepthMeters :oil-upstream-murakumo/commissionDate :oil-upstream-murakumo/isOperational])
-    (:invariant "A drilling rig must be isOperational before any new well bore spudding is permitted.")
-    (:meaning "Enforces operational safety constraints on drilling rigs"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/surveyName :oil-upstream-exploration/acquisitionDate :oil-upstream-exploration/lineKilometers :oil-upstream-exploration/interpretationComplete :oil-upstream-exploration/dataQualityScore])
+    (:invariant "interpretationComplete can only be true after acquisitionDate is set and dataQualityScore is above threshold.")
+    (:meaning "Ensures seismic surveys follow a strict lifecycle from acquisition through interpretation."))
 
-  (class :oil-upstream-murakumo/WellBore
+  (class :oil-upstream-exploration/ReservoirAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/wellName :oil-upstream-murakumo/totalDepthMeters :oil-upstream-murakumo/wellStatus :oil-upstream-murakumo/spuddedDate :oil-upstream-murakumo/hasHydrocarbons])
-    (:invariant "A well bore cannot transition to production status without an approved ReservoirAssessment.")
-    (:meaning "Controls the approval workflow for reservoir assessments"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/assessmentName :oil-upstream-exploration/originalOilInPlaceBbl :oil-upstream-exploration/recoveryFactorPercent :oil-upstream-exploration/assessmentDate :oil-upstream-exploration/isApproved])
+    (:invariant "isApproved must be false unless at least one informingSurvey has interpretationComplete set to true.")
+    (:meaning "Guards the approval workflow for reservoir assessments requiring validated seismic inputs."))
 
-  (class :oil-upstream-murakumo/ProductionFacility
+  (class :oil-upstream-exploration/WellBore
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/facilityName :oil-upstream-murakumo/dailyCapacityBbl :oil-upstream-murakumo/commissionDate :oil-upstream-murakumo/isDecommissioned])
-    (:invariant "A seismic survey must have isInterpretationComplete before informing reservoir assessment.")
-    (:meaning "Ensures completeness of seismic survey interpretation"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/wellName :oil-upstream-exploration/totalDepthMeters :oil-upstream-exploration/drillingStartDate :oil-upstream-exploration/isSuspended :oil-upstream-exploration/wellType])
+    (:invariant "isDecommissioned must be false while any linked wellBore has isSuspended set to false.")
+    (:meaning "Prevents decommissioning of a rig that is actively drilling a well bore."))
 
-  (class :oil-upstream-murakumo/SeismicSurvey
+  (class :oil-upstream-exploration/DrillingRig
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/surveyCode :oil-upstream-murakumo/surveyType :oil-upstream-murakumo/coverageAreaSqKm :oil-upstream-murakumo/acquisitionDate :oil-upstream-murakumo/isInterpretationComplete])
-    (:invariant "Total daily production from all feeding well bores must not exceed dailyCapacityBbl of the production facility.")
-    (:meaning "Enforces production capacity limits across facilities"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/rigName :oil-upstream-exploration/rigType :oil-upstream-exploration/commissionDate :oil-upstream-exploration/isDecommissioned :oil-upstream-exploration/operatingHours])
+    (:invariant "A wellBore linked to a ProductionFacility with egressPermitted false must not have active production operations.")
+    (:meaning "Enforces egress governance policy on wellbores connected to production facilities."))
 
-  (class :oil-upstream-murakumo/ReservoirAssessment
+  (class :oil-upstream-exploration/ProductionFacility
     (:extends [:kotoba/Resource])
-    (:implements [:oil-upstream-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-upstream-murakumo/entityId)
-    (:required [:oil-upstream-murakumo/entityId :oil-upstream-murakumo/assessmentCode :oil-upstream-murakumo/estimatedReservesBbl :oil-upstream-murakumo/recoveryFactorPercent :oil-upstream-murakumo/assessmentDate :oil-upstream-murakumo/isApproved])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-upstream-exploration/entityId)
+    (:required [:oil-upstream-exploration/entityId :oil-upstream-exploration/facilityName :oil-upstream-exploration/dailyCapacityBbl :oil-upstream-exploration/commissioningDate :oil-upstream-exploration/isOperational])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An engineering assessment of recoverable reserves in a well bore."))
+    (:meaning "An onshore or offshore installation that processes and exports hydrocarbons from producing wells."))
 
-  (relation :oil-upstream-murakumo/blockContainsWellBore
-    (:from :oil-upstream-murakumo/ExplorationBlock)
-    (:to :oil-upstream-murakumo/WellBore)
-    (:foreign-key :oil-upstream-murakumo/entityId))
+  (relation :oil-upstream-exploration/blockContainsWellBore
+    (:from :oil-upstream-exploration/ExplorationBlock)
+    (:to :oil-upstream-exploration/WellBore)
+    (:foreign-key :oil-upstream-exploration/entityId))
 
-  (relation :oil-upstream-murakumo/rigDrillsWellBore
-    (:from :oil-upstream-murakumo/DrillingRig)
-    (:to :oil-upstream-murakumo/WellBore)
-    (:foreign-key :oil-upstream-murakumo/entityId))
+  (relation :oil-upstream-exploration/blockHasSeismicSurvey
+    (:from :oil-upstream-exploration/ExplorationBlock)
+    (:to :oil-upstream-exploration/SeismicSurvey)
+    (:foreign-key :oil-upstream-exploration/entityId))
 
-  (relation :oil-upstream-murakumo/wellBoreFeedsFacility
-    (:from :oil-upstream-murakumo/WellBore)
-    (:to :oil-upstream-murakumo/ProductionFacility)
-    (:foreign-key :oil-upstream-murakumo/entityId))
+  (relation :oil-upstream-exploration/seismicSurveyInformsAssessment
+    (:from :oil-upstream-exploration/SeismicSurvey)
+    (:to :oil-upstream-exploration/ReservoirAssessment)
+    (:foreign-key :oil-upstream-exploration/entityId))
 
-  (relation :oil-upstream-murakumo/blockHostsSeismicSurvey
-    (:from :oil-upstream-murakumo/ExplorationBlock)
-    (:to :oil-upstream-murakumo/SeismicSurvey)
-    (:foreign-key :oil-upstream-murakumo/entityId))
+  (relation :oil-upstream-exploration/wellBoreDrilledByRig
+    (:from :oil-upstream-exploration/DrillingRig)
+    (:to :oil-upstream-exploration/WellBore)
+    (:foreign-key :oil-upstream-exploration/entityId))
 
-  (relation :oil-upstream-murakumo/wellBoreHasReservoirAssessment
-    (:from :oil-upstream-murakumo/WellBore)
-    (:to :oil-upstream-murakumo/ReservoirAssessment)
-    (:foreign-key :oil-upstream-murakumo/entityId))
+  (relation :oil-upstream-exploration/wellBoreFeedsFacility
+    (:from :oil-upstream-exploration/WellBore)
+    (:to :oil-upstream-exploration/ProductionFacility)
+    (:foreign-key :oil-upstream-exploration/entityId))
 
-  (action :oil-upstream-murakumo/activate-exploration-block
-    (:target :oil-upstream-murakumo/ExplorationBlock)
+  (cross-relation :oil-upstream-exploration/oilUpstreamExplorationToRepositoryAnchor
+    (:from :oil-upstream-exploration/ExplorationBlock)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :oil-upstream-exploration/repositoryAnchorId))
+
+  (cross-relation :oil-upstream-exploration/oilUpstreamExplorationToCanonicalParent
+    (:from :oil-upstream-exploration/ExplorationBlock)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :oil-upstream-exploration/canonicalTargetId))
+
+  (action :oil-upstream-exploration/activate-exploration-block
+    (:target :oil-upstream-exploration/ExplorationBlock)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set the isActive property to true for an exploration block, enabling drilling operations."))
+    (:meaning "Sets the isActive property to true, authorizing operations within the exploration block."))
 
-  (action :oil-upstream-murakumo/decommission-drilling-rig
-    (:target :oil-upstream-murakumo/DrillingRig)
+  (action :oil-upstream-exploration/approve-reservoir-assessment
+    (:target :oil-upstream-exploration/ReservoirAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set isOperational to false and record the decommissioning event for a drilling rig."))
+    (:meaning "Marks the reservoir assessment as formally approved by setting isApproved to true."))
 
-  (action :oil-upstream-murakumo/suspend-well-bore
-    (:target :oil-upstream-murakumo/WellBore)
+  (action :oil-upstream-exploration/complete-seismic-interpretation
+    (:target :oil-upstream-exploration/SeismicSurvey)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns."))
+    (:meaning "Flags the seismic survey as having completed interpretation by setting interpretationComplete to true."))
 
-  (action :oil-upstream-murakumo/approve-reservoir-assessment
-    (:target :oil-upstream-murakumo/ReservoirAssessment)
+  (action :oil-upstream-exploration/decommission-drilling-rig
+    (:target :oil-upstream-exploration/DrillingRig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set isApproved to true after engineering review of the reservoir assessment."))
+    (:meaning "Marks the drilling rig as decommissioned by setting isDecommissioned to true."))
 
-  (action :oil-upstream-murakumo/complete-seismic-interpretation
-    (:target :oil-upstream-murakumo/SeismicSurvey)
+  (action :oil-upstream-exploration/suspend-well-bore
+    (:target :oil-upstream-exploration/WellBore)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Set isInterpretationComplete to true once geological interpretation of survey data is finalized."))
+    (:meaning "Suspends drilling or production operations on the well bore by setting isSuspended to true."))
 
 )

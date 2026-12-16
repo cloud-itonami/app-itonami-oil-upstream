@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-oil-upstream under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,91 +128,24 @@ export const objExplorationBlock = defineObject({
   apiName: "ExplorationBlock",
   displayName: "Exploration Block",
   pluralDisplayName: "Exploration Blocks",
-  description: "A geological exploration block within the Murakumo upstream field area.",
+  description: "A geographically defined concession area where oil exploration activities are authorized and tracked.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     blockCode: str(),
-    areaSqKm: dbl(),
+    areaSquareKm: dbl(),
     licenseExpiryDate: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDrillingRig = defineObject({
-  apiName: "DrillingRig",
-  displayName: "Drilling Rig",
-  pluralDisplayName: "Drilling Rigs",
-  description: "An offshore or onshore drilling rig assigned to upstream operations.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    rigName: str(),
-    rigType: str(),
-    maxDepthMeters: int(),
-    commissionDate: ts(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWellBore = defineObject({
-  apiName: "WellBore",
-  displayName: "Well Bore",
-  pluralDisplayName: "Well Bores",
-  description: "A drilled well within an exploration block for oil or gas extraction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    wellName: str(),
-    totalDepthMeters: int(),
-    wellStatus: str(),
-    spuddedDate: ts(),
-    hasHydrocarbons: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProductionFacility = defineObject({
-  apiName: "ProductionFacility",
-  displayName: "Production Facility",
-  pluralDisplayName: "Production Facilitys",
-  description: "An offshore or onshore facility processing extracted oil and gas.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    facilityName: str(),
-    dailyCapacityBbl: int(),
-    commissionDate: ts(),
-    isDecommissioned: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    operatorEntity: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,21 +155,24 @@ export const objSeismicSurvey = defineObject({
   apiName: "SeismicSurvey",
   displayName: "Seismic Survey",
   pluralDisplayName: "Seismic Surveys",
-  description: "A geophysical seismic survey conducted within an exploration block.",
+  description: "A geophysical survey campaign conducted to map subsurface geological structures within an exploration block.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    surveyCode: str(),
-    surveyType: str(),
-    coverageAreaSqKm: dbl(),
+    surveyName: str(),
     acquisitionDate: ts(),
-    isInterpretationComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lineKilometers: dbl(),
+    interpretationComplete: bool(),
+    dataQualityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,21 +182,104 @@ export const objReservoirAssessment = defineObject({
   apiName: "ReservoirAssessment",
   displayName: "Reservoir Assessment",
   pluralDisplayName: "Reservoir Assessments",
-  description: "An engineering assessment of recoverable reserves in a well bore.",
+  description: "An engineering assessment of recoverable hydrocarbon volumes and reservoir characteristics.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    assessmentCode: str(),
-    estimatedReservesBbl: int(),
+    assessmentName: str(),
+    originalOilInPlaceBbl: dbl(),
     recoveryFactorPercent: dbl(),
     assessmentDate: ts(),
     isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWellBore = defineObject({
+  apiName: "WellBore",
+  displayName: "Well Bore",
+  pluralDisplayName: "Well Bores",
+  description: "A drilled wellbore within an exploration block used for exploration, appraisal, or production purposes.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    wellName: str(),
+    totalDepthMeters: dbl(),
+    drillingStartDate: ts(),
+    isSuspended: bool(),
+    wellType: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDrillingRig = defineObject({
+  apiName: "DrillingRig",
+  displayName: "Drilling Rig",
+  pluralDisplayName: "Drilling Rigs",
+  description: "A mobile or fixed drilling unit deployed to drill wellbores within an exploration block.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    rigName: str(),
+    rigType: str(),
+    commissionDate: ts(),
+    isDecommissioned: bool(),
+    operatingHours: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProductionFacility = defineObject({
+  apiName: "ProductionFacility",
+  displayName: "Production Facility",
+  pluralDisplayName: "Production Facilitys",
+  description: "An onshore or offshore installation that processes and exports hydrocarbons from producing wells.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    facilityName: str(),
+    dailyCapacityBbl: dbl(),
+    commissioningDate: ts(),
+    isOperational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -245,8 +308,54 @@ export const linkBlockContainsWellBore = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRigDrillsWellBore = defineLink({
-  apiName: "rigDrillsWellBore",
+export const linkBlockHasSeismicSurvey = defineLink({
+  apiName: "blockHasSeismicSurvey",
+  one: {
+    object: objExplorationBlock,
+    metadata: {
+      apiName: "seismicSurveys",
+      displayName: "seismicSurveys",
+      pluralDisplayName: "seismicSurveys",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeismicSurvey,
+    metadata: {
+      apiName: "surveyedBlock",
+      displayName: "surveyedBlock",
+      pluralDisplayName: "surveyedBlock",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSeismicSurveyInformsAssessment = defineLink({
+  apiName: "seismicSurveyInformsAssessment",
+  one: {
+    object: objSeismicSurvey,
+    metadata: {
+      apiName: "informedAssessments",
+      displayName: "informedAssessments",
+      pluralDisplayName: "informedAssessments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReservoirAssessment,
+    metadata: {
+      apiName: "informingSurvey",
+      displayName: "informingSurvey",
+      pluralDisplayName: "informingSurvey",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkWellBoreDrilledByRig = defineLink({
+  apiName: "wellBoreDrilledByRig",
   one: {
     object: objDrillingRig,
     metadata: {
@@ -291,101 +400,63 @@ export const linkWellBoreFeedsFacility = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBlockHostsSeismicSurvey = defineLink({
-  apiName: "blockHostsSeismicSurvey",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "oilUpstreamExplorationToRepositoryAnchor",
   one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "oilUpstreamExplorationGovernedRecords",
+      displayName: "oilUpstreamExplorationGovernedRecords",
+      pluralDisplayName: "oilUpstreamExplorationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objExplorationBlock,
     metadata: {
-      apiName: "seismicSurveys",
-      displayName: "seismicSurveys",
-      pluralDisplayName: "seismicSurveys",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objSeismicSurvey,
-    metadata: {
-      apiName: "hostingBlock",
-      displayName: "hostingBlock",
-      pluralDisplayName: "hostingBlock",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkWellBoreHasReservoirAssessment = defineLink({
-  apiName: "wellBoreHasReservoirAssessment",
+export const linkToCanonicalParent = defineLink({
+  apiName: "oilUpstreamExplorationToCanonicalParent",
   one: {
-    object: objWellBore,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "reservoirAssessments",
-      displayName: "reservoirAssessments",
-      pluralDisplayName: "reservoirAssessments",
+      apiName: "oilUpstreamExplorationDomainItems",
+      displayName: "oilUpstreamExplorationDomainItems",
+      pluralDisplayName: "oilUpstreamExplorationDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReservoirAssessment,
+    object: objExplorationBlock,
     metadata: {
-      apiName: "assessedWellBore",
-      displayName: "assessedWellBore",
-      pluralDisplayName: "assessedWellBore",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionActivateExplorationBlock = defineCreateObjectAction({
   objectType: objExplorationBlock,
   apiName: "activate-exploration-block",
   displayName: "Activate Exploration Block",
-  description: "Set the isActive property to true for an exploration block, enabling drilling operations.",
+  description: "Sets the isActive property to true, authorizing operations within the exploration block.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     blockCode: reqStr(),
-    areaSqKm: reqDbl(),
+    areaSquareKm: reqDbl(),
     licenseExpiryDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDecommissionDrillingRig = defineCreateObjectAction({
-  objectType: objDrillingRig,
-  apiName: "decommission-drilling-rig",
-  displayName: "Decommission Drilling Rig",
-  description: "Set isOperational to false and record the decommissioning event for a drilling rig.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    rigName: reqStr(),
-    rigType: reqStr(),
-    maxDepthMeters: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSuspendWellBore = defineCreateObjectAction({
-  objectType: objWellBore,
-  apiName: "suspend-well-bore",
-  displayName: "Suspend Well Bore",
-  description: "Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    wellName: reqStr(),
-    totalDepthMeters: reqInt(),
-    wellStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,12 +469,12 @@ export const actionApproveReservoirAssessment = defineCreateObjectAction({
   objectType: objReservoirAssessment,
   apiName: "approve-reservoir-assessment",
   displayName: "Approve Reservoir Assessment",
-  description: "Set isApproved to true after engineering review of the reservoir assessment.",
+  description: "Marks the reservoir assessment as formally approved by setting isApproved to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assessmentCode: reqStr(),
-    estimatedReservesBbl: reqInt(),
+    assessmentName: reqStr(),
+    originalOilInPlaceBbl: reqDbl(),
     recoveryFactorPercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -417,13 +488,51 @@ export const actionCompleteSeismicInterpretation = defineCreateObjectAction({
   objectType: objSeismicSurvey,
   apiName: "complete-seismic-interpretation",
   displayName: "Complete Seismic Interpretation",
-  description: "Set isInterpretationComplete to true once geological interpretation of survey data is finalized.",
+  description: "Flags the seismic survey as having completed interpretation by setting interpretationComplete to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    surveyCode: reqStr(),
-    surveyType: reqStr(),
-    coverageAreaSqKm: reqDbl(),
+    surveyName: reqStr(),
+    acquisitionDate: reqTs(),
+    lineKilometers: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDecommissionDrillingRig = defineCreateObjectAction({
+  objectType: objDrillingRig,
+  apiName: "decommission-drilling-rig",
+  displayName: "Decommission Drilling Rig",
+  description: "Marks the drilling rig as decommissioned by setting isDecommissioned to true.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    rigName: reqStr(),
+    rigType: reqStr(),
+    commissionDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSuspendWellBore = defineCreateObjectAction({
+  objectType: objWellBore,
+  apiName: "suspend-well-bore",
+  displayName: "Suspend Well Bore",
+  description: "Suspends drilling or production operations on the well bore by setting isSuspended to true.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    wellName: reqStr(),
+    totalDepthMeters: reqDbl(),
+    drillingStartDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

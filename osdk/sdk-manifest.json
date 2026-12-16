@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-upstream-v1",
   "ontologyApiName": "cloudItonamiAppItonamiOilUpstream",
-  "ontologySha256": "581bfe785993139f73bb16e4a6b6ffd0e1ac79f612c233c13f86b27d39fc1054",
-  "ontologyMetadataSha256": "bcf07fc54edb0189c8600690c64cb0a928d540b4e6437674ed807cd1d7b40366",
-  "sdkTreeSha256": "d1819dc402fe97f102f1c4d09d3b7c42fc608676947b319ad4722d822202658a",
-  "fileCount": 19,
+  "ontologySha256": "03daf980626266acead5aca2291b0df6f9fba00bbe14447a1599e5083c020761",
+  "ontologyMetadataSha256": "ca88a08d8d71f6d5db28407d225f671dee17fcb6d1246f9da308f0e9921299e4",
+  "sdkTreeSha256": "c06379ef18974cf3c3d42d3f4ab8dea5558120ac3cc3186338c7be19407922fc",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "7c8a3fe514f173c62a825c9aa8bb73e68e921f926af4fc25dfb448fe7023c7cf"
+      "sha256": "4b962f3bba3411a9a579ad127ea73ec9a26964568ba688d8bfc9894cf626284f"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "a765ecc0e2b2aa11c7a483a8fa8e693286e0707fb232b6a75aa845d37cdcdd0f"
+      "sha256": "69c4b918ca69ef66f2662d96f88e1948d7f3f303f3825ff680d1657b7220635f"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateExplorationBlock.ts",
-      "sha256": "4020de68f2f01d468a4c84d14ae56bb5224bf30162628c73b7c16d60a109601d"
+      "sha256": "a60ea469147783338a6c3e09146d86326e7c43de78a8d388fe86fe6947802232"
     },
     {
       "path": "sdk/ontology/actions/approveReservoirAssessment.ts",
-      "sha256": "32bfae16f9b662c762ac96f721cb0418ed7c22ffbe093c36585dc1bfc9315907"
+      "sha256": "7933cefc05d2bd65c85aa12de8cff877281aab219b92c8211d2acf603b42b657"
     },
     {
       "path": "sdk/ontology/actions/completeSeismicInterpretation.ts",
-      "sha256": "0ee1d08ebf175822dfaee551bab533c2369868eaee3feaea2b1ebdaf579722b5"
+      "sha256": "387441152d6929c52e416b4f02cd8a2c4acf9d77206ea1284665bd5325d7aaad"
     },
     {
       "path": "sdk/ontology/actions/decommissionDrillingRig.ts",
-      "sha256": "5f56d582498edcabbc6e22289825cb89397a563cf11003fabc86dc15f72fb593"
+      "sha256": "3b349c992a35a81a5acfa93abb22331358f5c89651886f0c61423b5d390e206f"
     },
     {
       "path": "sdk/ontology/actions/suspendWellBore.ts",
-      "sha256": "565d053f4305ed5b4dd4553f79f19fe1d884d1917f1d2daae589cc34e80ce5a8"
+      "sha256": "a49098206e1f2100d70a7e765170ab9ad37f644077c66adffecaea71db1b9ba5"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "92e73c0b0bcaec33c86c7883916dd39d94e3f5f02b900a6230f7589569670b16"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a8c657d9d426f037b28297444416b2d46b5300d9b2bd2f70536e0205f2c8c703"
+      "sha256": "4d11b154190a168d53afe91f883184283cb370d7f9ee08dfbdbd87a9e9f12450"
     },
     {
       "path": "sdk/ontology/objects/DrillingRig.ts",
-      "sha256": "665e1f573d703a40b10e71c215cc8f571445a136f6145cb33a164947fd0c143d"
+      "sha256": "7714537d30c818b15c1fee5e9b515f36f30365130be67deae26fd345a5fd7136"
     },
     {
       "path": "sdk/ontology/objects/ExplorationBlock.ts",
-      "sha256": "ec1f68238ad7f327116ed6d99724c256ffdf5842ffb931ecbc29e803f60e40cc"
+      "sha256": "4a2f2d4605dae6de42df566d639b472eca8ff2edb9b0aaa7b856f80dfae60078"
     },
     {
       "path": "sdk/ontology/objects/ProductionFacility.ts",
-      "sha256": "18bc4b1e6bf2905b18cb9ebfdb2a4d5c060f6deba2e21be710c2be9c33ccceca"
+      "sha256": "a0caf0b0e9ce7ca91d8140f937b3fb11d7d515867ba9e9fa0a26dfee8174db37"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "db738fe9c4e01bdfd8659cf446c69ff83f8b14216719a3ba32d0fbc5c0f3ca7f"
     },
     {
       "path": "sdk/ontology/objects/ReservoirAssessment.ts",
-      "sha256": "bafefb63e0ab3243baf255cb1fac90841bf4ba2cd1ac98fa0a5cc79710e59615"
+      "sha256": "02f0eea404a5895b38a5c90843ef712ce1aeb73c3f7220b03f0aebf840cd4487"
     },
     {
       "path": "sdk/ontology/objects/SeismicSurvey.ts",
-      "sha256": "6b578e2469a6659e273551a5fbc6a1e5322727fc9e274b170f0daf8e183c63bb"
+      "sha256": "c520283b71daa0fd02e72d0fcef01b4558ba9d016292a6d7477d2ff2c2f978f0"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "bfb175a51972250bab4ad0d9a08f70ab4621e91c48691ab5a931ce0aad6d7468"
     },
     {
       "path": "sdk/ontology/objects/WellBore.ts",
-      "sha256": "63b6bc14f76ade8d372c61533c111775aa923d3d0bc83801ab48fb65f12d225c"
+      "sha256": "659756f667bf0993bd587edaa25adb6aa9e42a4c548cb09792f00df7bcb6b783"
     },
     {
       "path": "sdk/ontology/queries.ts",

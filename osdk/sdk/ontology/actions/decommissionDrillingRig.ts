@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace decommissionDrillingRig {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     commissionDate: {
       displayName: 'CommissionDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -47,17 +53,29 @@ export namespace decommissionDrillingRig {
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
+    isDecommissioned: {
+      displayName: 'IsDecommissioned';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    maxDepthMeters: {
-      displayName: 'MaxDepthMeters';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    operatingHours: {
+      displayName: 'OperatingHours';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     rigName: {
       displayName: 'RigName';
@@ -86,10 +104,12 @@ export namespace decommissionDrillingRig {
   };
 
   /**
-   * Set isOperational to false and record the decommissioning event for a drilling rig.
+   * Marks the drilling rig as decommissioned by setting isDecommissioned to true.
    */
   export interface Params {
-    readonly commissionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly commissionDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,9 +121,13 @@ export namespace decommissionDrillingRig {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDecommissioned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly maxDepthMeters: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operatingHours?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rigName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace decommissionDrillingRig {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set isOperational to false and record the decommissioning event for a drilling rig.
+     * Marks the drilling rig as decommissioned by setting isDecommissioned to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: decommissionDrillingRig.Params,
@@ -132,20 +156,23 @@ export namespace decommissionDrillingRig {
 }
 
 /**
- * Set isOperational to false and record the decommissioning event for a drilling rig.
+ * Marks the drilling rig as decommissioned by setting isDecommissioned to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [commissionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} commissionDate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"integer">} maxDepthMeters
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDecommissioned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [operatingHours]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} rigName
  * @param {ActionParam.PrimitiveType<"string">} rigType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace decommissionDrillingRig {
 export interface decommissionDrillingRig extends ActionDefinition<decommissionDrillingRig.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'decommissionDrillingRig';
-    description: 'Set isOperational to false and record the decommissioning event for a drilling rig.';
+    description: 'Marks the drilling rig as decommissioned by setting isDecommissioned to true.';
     displayName: 'Decommission Drilling Rig';
     modifiedEntities: {
       DrillingRig: {

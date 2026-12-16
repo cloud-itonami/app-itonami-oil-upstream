@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace suspendWellBore {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    drillingStartDate: {
+      displayName: 'DrillingStartDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -41,23 +53,29 @@ export namespace suspendWellBore {
       nullable: false;
       type: 'string';
     };
-    hasHydrocarbons: {
-      displayName: 'HasHydrocarbons';
+    isSuspended: {
+      displayName: 'IsSuspended';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    spuddedDate: {
-      displayName: 'SpuddedDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalDepthMeters: {
       displayName: 'TotalDepthMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +95,23 @@ export namespace suspendWellBore {
       nullable: false;
       type: 'string';
     };
-    wellStatus: {
-      displayName: 'WellStatus';
+    wellType: {
+      displayName: 'WellType';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
   };
 
   /**
-   * Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.
+   * Suspends drilling or production operations on the well bore by setting isSuspended to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly drillingStartDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,11 +121,13 @@ export namespace suspendWellBore {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasHydrocarbons?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSuspended?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly spuddedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalDepthMeters: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalDepthMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -111,13 +135,13 @@ export namespace suspendWellBore {
 
     readonly wellName: ActionParam.PrimitiveType<'string'>;
 
-    readonly wellStatus: ActionParam.PrimitiveType<'string'>;
+    readonly wellType?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.
+     * Suspends drilling or production operations on the well bore by setting isSuspended to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: suspendWellBore.Params,
@@ -132,29 +156,32 @@ export namespace suspendWellBore {
 }
 
 /**
- * Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.
+ * Suspends drilling or production operations on the well bore by setting isSuspended to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} drillingStartDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasHydrocarbons]
- * @param {ActionParam.PrimitiveType<"timestamp">} [spuddedDate]
- * @param {ActionParam.PrimitiveType<"integer">} totalDepthMeters
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSuspended]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} totalDepthMeters
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} wellName
- * @param {ActionParam.PrimitiveType<"string">} wellStatus
+ * @param {ActionParam.PrimitiveType<"string">} [wellType]
  */
 export interface suspendWellBore extends ActionDefinition<suspendWellBore.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'suspendWellBore';
-    description: "Update wellStatus to 'suspended' and log the suspension reason for operational or safety concerns.";
+    description: 'Suspends drilling or production operations on the well bore by setting isSuspended to true.';
     displayName: 'Suspend Well Bore';
     modifiedEntities: {
       WellBore: {

@@ -17,14 +17,17 @@ import type {
 
 export namespace DrillingRig {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commissionDate'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'maxDepthMeters'
+    | 'isDecommissioned'
+    | 'ontologyVerificationState'
+    | 'operatingHours'
+    | 'repositoryAnchorId'
     | 'rigName'
     | 'rigType'
     | 'updatedAt'
@@ -35,6 +38,12 @@ export namespace DrillingRig {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,27 @@ export namespace DrillingRig {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'IsDecommissioned'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly isDecommissioned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxDepthMeters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxDepthMeters: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatingHours'
+     */
+    readonly operatingHours: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DrillingRig extends $ObjectTypeDefinition {
     strictProps: DrillingRig.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DrillingRig';
-    description: 'An offshore or onshore drilling rig assigned to upstream operations.';
+    description: 'A mobile or fixed drilling unit deployed to drill wellbores within an exploration block.';
     displayName: 'Drilling Rig';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface DrillingRig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       drilledWellBores: $ObjectMetadata.Link<WellBore, true>;
@@ -158,6 +179,12 @@ export interface DrillingRig extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,27 @@ export interface DrillingRig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'IsDecommissioned'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxDepthMeters'
+       *   display name: 'OntologyVerificationState'
        */
-      maxDepthMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatingHours'
+       */
+      operatingHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
